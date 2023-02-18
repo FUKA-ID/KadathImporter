@@ -117,8 +117,7 @@ AHFinderDirect::geometry_interpolator_name	= "Lagrange polynomial interpolation"
 AHFinderDirect::geometry_interpolator_pars	= "order=4"
 AHFinderDirect::surface_interpolator_name	= "Lagrange polynomial interpolation"
 AHFinderDirect::surface_interpolator_pars	= "order=4"
-#AHFinderDirect::verbose_level		= "physics details"
-AHFinderDirect::verbose_level		= "algorithm debug"
+AHFinderDirect::verbose_level		= "physics details"
 AHFinderDirect::move_origins		= "no"
 
 AHFinderDirect::origin_x[1]		= 0.
