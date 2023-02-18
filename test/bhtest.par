@@ -8,13 +8,11 @@ NanChecker
 CartGrid3d 
 Time
 MoL 
-#CarpetIOBasic 
 CarpetIOScalar 
 CarpetSlab
 Carpet
 CarpetLib 
 CarpetIOHDF5
-#CarpetIOASCII 
 ADMBase 
 CarpetReduce
 StaticConformal 
@@ -26,7 +24,6 @@ LoopControl
 TMuNuBase 
 SphericalSurface 
 ADMMacros
-ADMConstraints
 CarpetInterp 
 LocalInterp2
 "
@@ -34,7 +31,7 @@ LocalInterp2
 
 ActiveThorns = "LocalReduce InitBase HydroBase"
 ActiveThorns = "IOASCII IOBasic IOUtil"
-ActiveThorns = "Kadath_Importer"
+ActiveThorns = "KadathImporter"
 
 Cactus::cctk_itlast		= 0
 Cactus::terminate                         = "iteration"
@@ -94,21 +91,18 @@ ADMBase::initial_shift   		= "Kadath"
 ADMBase::initial_dtlapse   		= "zero"
 ADMBase::initial_dtshift   		= "zero"
 KadathImporter::type = "BH"
-KadathImporter::filename = "id.info"
+KadathImporter::filename = "bhtest.info"
 
 ADMBase::lapse_evolution_method	= "static"
 
 IO::out_dir			= $parfile
 IO::out_fileinfo		= "axis labels"
 
-IOBasic::outScalar_every	= 1
-IOBasic::outScalar_vars		= "admbase::metric admbase::curv admconstraints::hamiltonian admconstraints::momentum"
+IOBasic::outScalar_every	= 0
 
-IOASCII::out1D_every		= 1
-IOASCII::out1D_vars		= "admbase::metric admbase::curv admconstraints::hamiltonian admconstraints::momentum"
+IOASCII::out1D_every		= 0
 
-CarpetIOHDF5::out2D_every       		= 1
-CarpetIOHDF5::out2D_vars 			= "ADMBase::lapse"
+CarpetIOHDF5::out2D_every       		= 0
 
 ActiveThorns="AHFinderDirect"
 
