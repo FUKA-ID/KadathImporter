@@ -239,6 +239,10 @@ of the necessary ADMBase and HydroBase quantities, specifically
     \item Contravariant eulerian fluid 3 velocity - $v^i$
 \end{itemize}
 
+Note: FUKA initial data involving neutron stars uses cold equations of state.  It has no knowledge of
+temperature or electron fraction.  These must be set by another thorn!  For an example, see the KadathPizza thorn\cite{fukaws} where
+these quantities are initialized after initial data import, but before the FreeTHC initial data converter.
+
 \subsection{Interaction With Other Thorns}
 The KadathImporter extends the ADMBase and HydroBase thorns to allow for
 setting ADMBase and HydroBase variables.
@@ -252,8 +256,11 @@ To import metric quantities from an initial data solution, the following ADMBase
     \item initial\_dtshift (can be set to \textbf{Kadath}, \textbf{none}, or \textbf{zero})
 \end{itemize}
 
-It is important to note that, on import, the shift ($\beta$) is always set to zero such that the shift is recomputed
-by the evolution thorn within the evolution gauge using the extrinsic curvature.
+It is important to note that on import
+\begin{itemize}
+    \item The shift ($\beta$) is always set to zero such that the shift is recomputed by the evolution thorn within the evolution gauge using the extrinsic curvature.
+    \item For binary initial data: the coordinates are shifted such that the carpet coordinate (0,0,0) corresponds to the computed center of mass of the binary
+\end{itemize}
 
 In the case of initial data involving a neutron star, HydroBase::initial\_hydro must be set to \textbf{Kadath} too.
 \subsection{Examples}
