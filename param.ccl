@@ -70,19 +70,8 @@ CCTK_REAL delta_r_rel "Relative dr spacing for the interpolation polynomial"
   -1:* :: "Anything goes"
 }0.3
 
-CCTK_REAL lapse_min "Global minimum value of the lapse"
-{
-  0:* :: "Anything goes"
-}1.e-11
-
 BOOLEAN puncture_lapse "Set a puncture lapse alp = psi^-2 inside the hole"
 {
 }no
 
-BOOLEAN use_id_shift "Import shift from ID"
-{
-}no
 
-BOOLEAN interped_id "filename includes ID that is pre-interpolated" STEERABLE=ALWAYS
-{
-}no
