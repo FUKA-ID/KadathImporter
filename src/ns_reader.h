@@ -1,9 +1,8 @@
 #ifndef _NS_READER_H
 #define _NS_READER_H
 #include "Configurator/config_bco.hpp"
-#include "Solvers/ns_3d_xcts/ns_reader.hpp"
+#include "Solvers/ns_3d_xcts/ns_exporter.hpp"
 #include "kadath_adapted.hpp"
-#include "kadath_adapted_bh.hpp"
 
 #ifdef _STANDALONE_
 #include "importer.h"

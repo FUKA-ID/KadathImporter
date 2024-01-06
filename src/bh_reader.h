@@ -1,7 +1,7 @@
 #ifndef _BH_READER_H
 #define _BH_READER_H
 #include "Configurator/config_bco.hpp"
-#include "Solvers/reader.hpp"
+#include "Solvers/bh_3d_xcts/bh_exporter.hpp"
 #include "kadath_adapted.hpp"
 #include "kadath_adapted_bh.hpp"
 #ifdef _STANDALONE_

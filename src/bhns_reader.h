@@ -1,7 +1,7 @@
 #ifndef _BHNS_READER_H
 #define _BHNS_READER_H
 #include "Configurator/config_binary.hpp"
-#include "Solvers/bhns_xcts/bhns_reader.hpp"
+#include "Solvers/bhns_xcts/bhns_exporter.hpp"
 #include "kadath_adapted.hpp"
 #include "kadath_bhns.hpp"
 

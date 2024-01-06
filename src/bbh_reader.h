@@ -1,9 +1,9 @@
 #ifndef _BBH_READER_H
 #define _BBH_READER_H
 #include "Configurator/config_binary.hpp"
-#include "Solvers/reader.hpp"
+#include "Solvers/bbh_xcts/bbh_exporter.hpp"
 #include "kadath_adapted.hpp"
-#include "kadath_adapted_bin_bh.hpp"
+#include "kadath_bin_bh.hpp"
 #ifdef _STANDALONE_
 #include "importer.h"
 #include <iostream>

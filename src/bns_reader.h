@@ -1,7 +1,7 @@
 #ifndef _BNS_READER_H
 #define _BNS_READER_H
 #include "Configurator/config_binary.hpp"
-#include "Solvers/bns_xcts/bns_reader.hpp"
+#include "Solvers/bns_xcts/bns_exporter.hpp"
 #include "kadath_adapted.hpp"
 #include "kadath_bin_ns.hpp"
 
