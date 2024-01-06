@@ -5,6 +5,8 @@
 #include <vector>
 #include <array>
 #include <type_traits>
+#include "bh_reader.h"
+#include "ns_reader.h"
 
 #ifdef _STANDALONE_
 #include "importer.h"
@@ -16,6 +18,7 @@
 #include <cctk_Parameters.h>
 
 //template function that handles moving the space-time values to their cctk couterparts
+
 template<typename T>
 void import_data(T& exported_vals, CCTK_ARGUMENTS) {
   DECLARE_CCTK_ARGUMENTS;
@@ -124,12 +127,7 @@ extern "C" void KadathImporter(CCTK_ARGUMENTS) {
 #endif
   auto start = std::chrono::system_clock::now();
   if(id_type == "BH") {
-    auto exported_vals = std::move(KadathExportBH(npoints, xx.data(), 
-        yy.data(), zz.data(), filename, interpolation_offset, interp_order, delta_r_rel));
-    
-    #ifndef _STANDALONE_
-    import_data(exported_vals, CCTK_PASS_CTOC);
-    #endif
+    BH_READER::bh_reader_interface(CCTK_PASS_CTOC);
   } else if(id_type == "BBH") {
     auto exported_vals = std::move(KadathExportBBH(npoints, xx.data(), 
         yy.data(), zz.data(), filename, interpolation_offset, interp_order, delta_r_rel));
@@ -138,11 +136,7 @@ extern "C" void KadathImporter(CCTK_ARGUMENTS) {
     import_data(exported_vals, CCTK_PASS_CTOC);
     #endif
   } else if(id_type == "NS") {
-    auto exported_vals = std::move(KadathExportNS(npoints, xx.data(), yy.data(), zz.data(), filename));
-    
-    #ifndef _STANDALONE_
-    import_data_wmatter(exported_vals, CCTK_PASS_CTOC);
-    #endif
+    NS_READER::ns_reader_interface(CCTK_PASS_CTOC);
   } else if(id_type == "BNS") {
     auto exported_vals = std::move(KadathExportBNS(npoints, xx.data(), yy.data(), zz.data(), filename));
     
