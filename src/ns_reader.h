@@ -19,7 +19,7 @@ namespace NS_READER {
   using config_t = Kadath::FUKA_Config::kadath_config_boost<Kadath::FUKA_Config::BCO_NS_INFO>;
   
   template<class eos_t>
-  using reader_t = Kadath::FUKA_Solvers::CFMS_NS_Reader<eos_t, config_t, Kadath::Space_spheric_adapted>;
+  using reader_t = Kadath::FUKA_Solvers::CFMS_NS_Exporter<eos_t, config_t, Kadath::Space_spheric_adapted>;
   void ns_reader_interface(CCTK_ARGUMENTS);
 
 #ifndef _STANDALONE_

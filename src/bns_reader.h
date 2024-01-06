@@ -20,7 +20,7 @@ namespace BNS_READER {
   using config_t = Kadath::FUKA_Config::kadath_config_boost<Kadath::FUKA_Config::BIN_INFO>;
   
   template<class eos_t>
-  using reader_t = Kadath::FUKA_Solvers::CFMS_BNS_Reader<eos_t, config_t, Kadath::Space_bin_ns>;
+  using reader_t = Kadath::FUKA_Solvers::CFMS_BNS_Exporter<eos_t, config_t, Kadath::Space_bin_ns>;
   void bns_reader_interface(CCTK_ARGUMENTS);
 
 #ifndef _STANDALONE_
