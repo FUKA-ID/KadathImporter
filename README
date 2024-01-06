@@ -7,3 +7,9 @@ Licence      : GPL
 1. Purpose  
   
 Import Frankfurt/University Kadath initial data; see <https://bitbucket.org/fukaws/>  
+
+2. Multi-threading Support
+
+The new importers are written to support multi-threading, however, ETK must be linked against a version of libkadath that has
+been compiled using `cmake` with `-DCMAKE_CXX_FLAGS="-DDEFAULT_KAD_MEM"` definition.  Also The FUKA library must be version 2.3
+or later.  See repo tags
