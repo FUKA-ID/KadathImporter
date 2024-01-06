@@ -138,6 +138,14 @@ extern "C" void KadathImporter(CCTK_ARGUMENTS) {
   } else if(id_type == "NS") {
     NS_READER::ns_reader_interface(CCTK_PASS_CTOC);
   } else if(id_type == "BNS") {
+    auto exported_vals = std::move(KadathExportBNS(npoints, xx.data(), yy.data(), zz.data(), filename));
+    
+    #ifndef _STANDALONE_
+    import_data_wmatter(exported_vals, CCTK_PASS_CTOC);
+    #else
+    print_var(exported_vals, RHO);
+    #endif
+  } else if(id_type == "BNS2") {
     BNS_READER::bns_reader_interface(CCTK_PASS_CTOC);
     // auto exported_vals = std::move(KadathExportBNS(npoints, xx.data(), yy.data(), zz.data(), filename));
     
