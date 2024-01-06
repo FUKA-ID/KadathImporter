@@ -16,7 +16,7 @@
 
 namespace BBH_READER {
   using config_t = Kadath::FUKA_Config::kadath_config_boost<Kadath::FUKA_Config::BIN_INFO>;
-  using reader_t = Kadath::FUKA_Solvers::CFMS_BBH_Exporter<config_t, Kadath::Space_bin_bh>;
+  using reader_t = Kadath::FUKA_Solvers::CFMS_BBH_Exporter;
   using ary_t = std::array<double, reader_t::OUTPUT_VARS::NUM_OUTPUT_VARS>;
 
 #ifdef _STANDALONE_
