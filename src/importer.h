@@ -12,9 +12,14 @@
  * since features in FUKA require C++17, whereas, the toolkit is primarily based on C++11/14.
  * Therefore, this circumvents the need to compile with C++17 when compiling the Einstein Toolkit.
  */
-
+#pragma once
 #include <array>
 #include <vector>
+
+#ifndef _STANDALONE_
+#include <cctk.h>
+#include <cctk_Arguments.h>
+#include <cctk_Parameters.h>
 
 // enumeration for quantities to export to evolution codes
 enum sim_vac_quants {
@@ -51,6 +56,51 @@ enum sim_matter_quants {
 
 constexpr size_t VAC = 1;
 constexpr size_t MATTER = 2;
+
+template<typename reader_t, typename T>
+void load_spacetime_data_pointwise(T& exported_vals, const size_t i, CCTK_ARGUMENTS) {
+  DECLARE_CCTK_ARGUMENTS;
+  DECLARE_CCTK_PARAMETERS;
+  
+  // FIXME this expects GXX to be conformally flat
+  alp[i] = (puncture_lapse) ? 1. / std::sqrt(exported_vals[reader_t::OUTPUT_VARS::GXX]) : exported_vals[reader_t::OUTPUT_VARS::ALPHA];
+
+  // we don't set beta
+  betax[i] = 0;
+  betay[i] = 0;
+  betaz[i] = 0;
+
+  gxx[i] = exported_vals[reader_t::OUTPUT_VARS::GXX];
+  gxy[i] = exported_vals[reader_t::OUTPUT_VARS::GXY];
+  gxz[i] = exported_vals[reader_t::OUTPUT_VARS::GXZ];
+  gyy[i] = exported_vals[reader_t::OUTPUT_VARS::GYY];
+  gyz[i] = exported_vals[reader_t::OUTPUT_VARS::GYZ];
+  gzz[i] = exported_vals[reader_t::OUTPUT_VARS::GZZ];
+
+  kxx[i] = exported_vals[reader_t::OUTPUT_VARS::KXX];
+  kxy[i] = exported_vals[reader_t::OUTPUT_VARS::KXY];
+  kxz[i] = exported_vals[reader_t::OUTPUT_VARS::KXZ];
+  kyy[i] = exported_vals[reader_t::OUTPUT_VARS::KYY];
+  kyz[i] = exported_vals[reader_t::OUTPUT_VARS::KYZ];
+  kzz[i] = exported_vals[reader_t::OUTPUT_VARS::KZZ];
+}
+
+template<typename reader_t, typename T>
+void load_NS_fluid_data_pointwise(T& exported_vals, const size_t i, CCTK_ARGUMENTS) {
+  DECLARE_CCTK_ARGUMENTS;
+  DECLARE_CCTK_PARAMETERS;
+  int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
+
+  rho[i] = exported_vals[reader_t::OUTPUT_VARS::RHO];
+  eps[i] = exported_vals[reader_t::OUTPUT_VARS::EPS];
+  press[i] = exported_vals[reader_t::OUTPUT_VARS::PRESS];
+
+  vel[i] = exported_vals[reader_t::OUTPUT_VARS::VELX];
+  vel[i + npoints] = exported_vals[reader_t::OUTPUT_VARS::VELY];
+  vel[i + 2 * npoints] = exported_vals[reader_t::OUTPUT_VARS::VELZ];
+}
+#endif
+
 std::array<std::vector<double>,NUM_VOUT> KadathExportBH(int const npoints,
                                                         double const * xx, double const * yy, double const * zz,
                                                         char const * fn,
