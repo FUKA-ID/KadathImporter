@@ -21,42 +21,7 @@
 #include <cctk_Arguments.h>
 #include <cctk_Parameters.h>
 
-// enumeration for quantities to export to evolution codes
-enum sim_vac_quants {
-  ALPHA,
-  BETAX,
-  BETAY,
-  BETAZ,
-  GXX,
-  GXY,
-  GXZ,
-  GYY,
-  GYZ,
-  GZZ,
-  KXX,
-  KXY,
-  KXZ,
-  KYY,
-  KYZ,
-  KZZ,
-  NUM_VOUT
-};
-
-// chained enums together to include matter quantities
-enum sim_matter_quants {
-  RHO=NUM_VOUT,
-  EPS,
-  PRESS,
-  VELX,
-  VELY,
-  VELZ,
-  NUM_OUT
-};
-
-
-constexpr size_t VAC = 1;
-constexpr size_t MATTER = 2;
-
+// Start - New v2 definitions
 template<typename reader_t, typename T>
 void load_spacetime_data_pointwise(T& exported_vals, const size_t i, CCTK_ARGUMENTS) {
   DECLARE_CCTK_ARGUMENTS;
@@ -100,6 +65,40 @@ void load_NS_fluid_data_pointwise(T& exported_vals, const size_t i, CCTK_ARGUMEN
   vel[i + 2 * npoints] = exported_vals[reader_t::OUTPUT_VARS::VELZ];
 }
 #endif
+// end V2 definitions
+
+// Start Deprecated definitions
+// enumeration for quantities to export to evolution codes
+enum sim_vac_quants {
+  ALPHA,
+  BETAX,
+  BETAY,
+  BETAZ,
+  GXX,
+  GXY,
+  GXZ,
+  GYY,
+  GYZ,
+  GZZ,
+  KXX,
+  KXY,
+  KXZ,
+  KYY,
+  KYZ,
+  KZZ,
+  NUM_VOUT
+};
+
+// chained enums together to include matter quantities
+enum sim_matter_quants {
+  RHO=NUM_VOUT,
+  EPS,
+  PRESS,
+  VELX,
+  VELY,
+  VELZ,
+  NUM_OUT
+};
 
 std::array<std::vector<double>,NUM_VOUT> KadathExportBH(int const npoints,
                                                         double const * xx, double const * yy, double const * zz,
@@ -131,3 +130,4 @@ std::array<std::vector<double>,NUM_OUT> KadathExportBHNS(int const npoints,
 extern "C" void KadathImporter(const int npoints, std::string id_type, std::vector<double> xx, 
   std::vector<double> yy, std::vector<double> zz, const int interp_order = 8, const double interpolation_offset=0., const double delta_r_rel = 0.3); 
 #endif
+// End deprecated definitions
