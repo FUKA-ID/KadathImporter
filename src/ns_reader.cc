@@ -24,34 +24,23 @@
   #include <omp.h>
 #endif
 
-#ifdef _STANDALONE_
-#include "importer.h"
-#include <iostream>
-#else
-#include <importer.h>
-#include <cctk.h>
-#include <cctk_Arguments.h>
-#include <cctk_Parameters.h>
-#endif
-
 namespace NS_READER {
+#ifdef _STANDALONE_
+  std::vector<reader_t::pointwise_ary_t> ns_reader_interface(int const npoints, char const * filename, 
+      double const * x, double const * y, double const * z) {
+    
 
-  // template<class reader_t>
-  // void ns_interpolator_interface(reader_t& input_reader, CCTK_ARGUMENTS) {
-  //   DECLARE_CCTK_ARGUMENTS;
-  //   DECLARE_CCTK_PARAMETERS;
-  //   int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
+    std::string ifilename{filename};
+    reader_t input_reader(ifilename);
+    std::vector<reader_t::pointwise_ary_t> all_data(npoints);
 
-  //   #pragma omp parallel for firstprivate(input_reader)
-  //   for(auto i = 0; i < npoints; ++i) {
-  //     //all_data[i] = input_reader.export_pointwise(xx[i], yy[i], zz[i]);
-  //     auto data = std::move(input_reader.export_pointwise(x[i], y[i], z[i]));
-  //     load_spacetime_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
-  //     load_NS_fluid_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
-  //   }
-  // }
-
-  #ifndef _STANDALONE_
+    #pragma omp parallel for firstprivate(input_reader)
+    for(auto i = 0; i < npoints; ++i) {
+      all_data[i] = std::move(input_reader.export_pointwise(xx[i], yy[i], zz[i]));
+    }
+    return all_data;
+  }
+#else
   void ns_reader_interface(CCTK_ARGUMENTS) {
     DECLARE_CCTK_ARGUMENTS;
     DECLARE_CCTK_PARAMETERS;
@@ -67,6 +56,5 @@ namespace NS_READER {
       load_NS_fluid_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
     }
   }
-  #endif
-
+#endif
 }

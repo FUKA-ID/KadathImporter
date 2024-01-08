@@ -15,22 +15,16 @@
 #include <cctk_Parameters.h>
 #endif
 
-
 namespace BNS_READER {
-  using config_t = Kadath::FUKA_Config::kadath_config_boost<Kadath::FUKA_Config::BIN_INFO>;
-  
-  template<class eos_t>
-  using reader_t = Kadath::FUKA_Solvers::CFMS_BNS_Exporter<eos_t>;
-  void bns_reader_interface(CCTK_ARGUMENTS);
+  using config_t = Kadath::FUKA_Config::kadath_config_boost<Kadath::FUKA_Config::BIN_INFO>;  
+  using reader_t = Kadath::FUKA_Solvers::CFMS_BNS_Exporter;
 
-#ifndef _STANDALONE_
-  template<class reader_t>
-  void bns_interpolator_interface(reader_t& input_reader, CCTK_ARGUMENTS);
+#ifdef _STANDALONE_
+  std::vector<reader_t::pointwise_ary_t> bns_reader_interface(int const npoints, char const * filename, 
+    double const * x, double const * y, double const * z);
+    
 #else
-  template<class reader_t>
-  std::vector<reader_t::pointwise_ary_t> bns_interpolator_interface(int const npoints,
-                                                          double const * xx, double const * yy, double const * zz,
-                                                          char const * fn);
+  void bns_reader_interface(CCTK_ARGUMENTS);
 #endif
 }
 #endif

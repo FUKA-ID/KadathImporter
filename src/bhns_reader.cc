@@ -24,66 +24,37 @@
   #include <omp.h>
 #endif
 
-#ifdef _STANDALONE_
-#include "importer.h"
-#include <iostream>
-#else
-#include <importer.h>
-#include <cctk.h>
-#include <cctk_Arguments.h>
-#include <cctk_Parameters.h>
-#endif
-
 namespace BHNS_READER {
+#ifdef _STANDALONE_
+  std::vector<reader_t::pointwise_ary_t> bhns_reader_interface(int const npoints,
+    double const * xx, double const * yy, double const * zz, char const * fn,
+      double const interpolation_offset, int const interp_order, double const delta_r_rel) {
 
-  template<class reader_t>
-  void bhns_interpolator_interface(reader_t& input_reader, CCTK_ARGUMENTS) {
-    DECLARE_CCTK_ARGUMENTS;
-    DECLARE_CCTK_PARAMETERS;
-    int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
+    std::string ifilename{fn};
+    reader_t input_reader(ifilename);    
+    std::vector<reader_t::pointwise_ary_t> all_data(npoints);
 
     #pragma omp parallel for firstprivate(input_reader)
     for(auto i = 0; i < npoints; ++i) {
-      auto data = std::move(input_reader.export_pointwise(x[i], y[i], z[i]));
+      all_data[i] = std::move(input_reader.export_pointwise(xx[i], yy[i], zz[i], interpolation_offset, interp_order, delta_r_rel));
+    }
+    return all_data;
+  }
+#else
+  void bhns_reader_interface(CCTK_ARGUMENTS) {
+    DECLARE_CCTK_ARGUMENTS;
+    DECLARE_CCTK_PARAMETERS;
+    
+    std::string ifilename{filename};
+    int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
+
+    reader_t input_reader(ifilename);
+    #pragma omp parallel for firstprivate(input_reader)
+    for(auto i = 0; i < npoints; ++i) {
+      auto data = std::move(input_reader.export_pointwise(x[i], y[i], z[i], interpolation_offset, interp_order, delta_r_rel));
       load_spacetime_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
       load_NS_fluid_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
     }
   }
-
-  #ifndef _STANDALONE_
-  void bhns_reader_interface(CCTK_ARGUMENTS) {
-    DECLARE_CCTK_ARGUMENTS;
-    DECLARE_CCTK_PARAMETERS;
-    using namespace Kadath::FUKA_Config;
-    
-    std::string ifilename{filename};
-    config_t bconfig(ifilename);
-
-    // get const EOS information - used for initializing EOS later
-    const double h_cut = bconfig.template eos<double>(EOS_PARAMS::HCUT, NODES::BCO1);
-    const std::string eos_file = bconfig.template eos<std::string>(EOS_PARAMS::EOSFILE, NODES::BCO1);
-    const std::string eos_type = bconfig.template eos<std::string>(EOS_PARAMS::EOSTYPE, NODES::BCO1);
-    if(eos_type == "Cold_Table") {
-      using namespace Kadath::Margherita;
-      using eos_t = Kadath::Margherita::Cold_Table;
-
-      const int interp_pts = (bconfig.template eos<int>(EOS_PARAMS::INTERP_PTS, NODES::BCO1) == 0) ? \
-                              2000 : bconfig.template eos<int>(EOS_PARAMS::INTERP_PTS, NODES::BCO1);
-
-      EOS<eos_t,PRESSURE>::init(eos_file, h_cut, interp_pts);
-      reader_t<eos_t> input_reader(ifilename);
-      bhns_interpolator_interface(input_reader, CCTK_PASS_CTOC);
-    }
-
-    if(eos_type == "Cold_PWPoly") {
-      using namespace Kadath::Margherita;
-      using eos_t = Kadath::Margherita::Cold_PWPoly;
-
-      EOS<eos_t,PRESSURE>::init(eos_file, h_cut);
-      reader_t<eos_t> input_reader(ifilename);
-      bhns_interpolator_interface(input_reader, CCTK_PASS_CTOC);
-    } // end adding EOS OPEs
-  }
-  #endif
-
+#endif
 }

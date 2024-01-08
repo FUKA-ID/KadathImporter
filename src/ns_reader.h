@@ -4,6 +4,7 @@
 #include "Solvers/ns_3d_xcts/ns_exporter.hpp"
 #include "kadath_adapted.hpp"
 
+
 #ifdef _STANDALONE_
 #include "importer.h"
 #include <iostream>
@@ -14,22 +15,16 @@
 #include <cctk_Parameters.h>
 #endif
 
-
 namespace NS_READER {
-  using config_t = Kadath::FUKA_Config::kadath_config_boost<Kadath::FUKA_Config::BCO_NS_INFO>;
-  
-  // template<class eos_t>
+  using config_t = Kadath::FUKA_Config::kadath_config_boost<Kadath::FUKA_Config::BCO_NS_INFO>;  
   using reader_t = Kadath::FUKA_Solvers::CFMS_NS_Exporter;
-  void ns_reader_interface(CCTK_ARGUMENTS);
 
-#ifndef _STANDALONE_
-  template<class reader_t>
-  void ns_interpolator_interface(reader_t& input_reader, CCTK_ARGUMENTS);
+#ifdef _STANDALONE_
+  std::vector<reader_t::pointwise_ary_t> ns_reader_interface(int const npoints, char const * filename, 
+    double const * x, double const * y, double const * z);
+    
 #else
-  template<class reader_t>
-  std::vector<reader_t::pointwise_ary_t> ns_interpolator_interface(int const npoints,
-                                                          double const * xx, double const * yy, double const * zz,
-                                                          char const * fn);
+  void ns_reader_interface(CCTK_ARGUMENTS);
 #endif
 }
 #endif
