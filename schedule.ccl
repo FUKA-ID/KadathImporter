@@ -11,46 +11,39 @@ if (CCTK_EQUALS (initial_data,    "Kadath") ||
 		LANG: C
 	} "Check parameters"
 
-	if (CCTK_EQUALS (type, "BBH"))
+	if (CCTK_EQUALS (type, "BBH") || CCTK_EQUALS (type, "BBHDEP"))
 	{
 	  SCHEDULE KadathImporter IN ADMBase_InitialData
 	  {
 	    LANG: C
-	  } "Set up binary black hole initial data"
+	  } "Set up conformally flat binary black hole initial data"
 	}
-	if (CCTK_EQUALS (type, "BH"))
+	if (CCTK_EQUALS (type, "BH")  || CCTK_EQUALS (type, "BHDEP"))
 	{
 	  SCHEDULE KadathImporter IN ADMBase_InitialData
 	  {
 	    LANG: C
-	  } "Set up black hole initial data"
+	  } "Set up conformally flat black hole initial data"
 	}
-	if (CCTK_EQUALS (type, "BNS"))
+	if (CCTK_EQUALS (type, "BNS")  || CCTK_EQUALS (type, "BNSDEP"))
 	{
 	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
 	  {
 	    LANG: C
-	  } "Set up binary neutron star initial data"
+	  } "Set up conformally flat binary neutron star initial data"
 	}
-	if (CCTK_EQUALS (type, "BNS2"))
+	if (CCTK_EQUALS (type, "NS")  || CCTK_EQUALS (type, "NSDEP"))
 	{
 	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
 	  {
 	    LANG: C
-	  } "Set up binary neutron star initial data"
+	  } "Set up conformally flat neutron star initial data"
 	}
-	if (CCTK_EQUALS (type, "NS"))
+	if (CCTK_EQUALS (type, "BHNS")  || CCTK_EQUALS (type, "BHNSDEP"))
 	{
 	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
 	  {
 	    LANG: C
-	  } "Set up neutron star initial data"
-	}
-	if (CCTK_EQUALS (type, "BHNS"))
-	{
-	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
-	  {
-	    LANG: C
-	  } "Set up black hole neutron star initial data"
+	  } "Set up conformally flat black hole neutron star initial data"
 	}
 }
