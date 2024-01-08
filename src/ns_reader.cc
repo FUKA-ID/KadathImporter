@@ -36,20 +36,20 @@
 
 namespace NS_READER {
 
-  template<class reader_t>
-  void ns_interpolator_interface(reader_t& input_reader, CCTK_ARGUMENTS) {
-    DECLARE_CCTK_ARGUMENTS;
-    DECLARE_CCTK_PARAMETERS;
-    int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
+  // template<class reader_t>
+  // void ns_interpolator_interface(reader_t& input_reader, CCTK_ARGUMENTS) {
+  //   DECLARE_CCTK_ARGUMENTS;
+  //   DECLARE_CCTK_PARAMETERS;
+  //   int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
 
-    #pragma omp parallel for firstprivate(input_reader)
-    for(auto i = 0; i < npoints; ++i) {
-      //all_data[i] = input_reader.export_pointwise(xx[i], yy[i], zz[i]);
-      auto data = std::move(input_reader.export_pointwise(x[i], y[i], z[i]));
-      load_spacetime_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
-      load_NS_fluid_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
-    }
-  }
+  //   #pragma omp parallel for firstprivate(input_reader)
+  //   for(auto i = 0; i < npoints; ++i) {
+  //     //all_data[i] = input_reader.export_pointwise(xx[i], yy[i], zz[i]);
+  //     auto data = std::move(input_reader.export_pointwise(x[i], y[i], z[i]));
+  //     load_spacetime_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
+  //     load_NS_fluid_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
+  //   }
+  // }
 
   #ifndef _STANDALONE_
   void ns_reader_interface(CCTK_ARGUMENTS) {
@@ -57,32 +57,15 @@ namespace NS_READER {
     DECLARE_CCTK_PARAMETERS;
     
     std::string ifilename{filename};
-    config_t bconfig(ifilename);
+    int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
 
-    // get const EOS information - used for initializing EOS later
-    const double h_cut = bconfig.template eos<double>(Kadath::FUKA_Config::HCUT);
-    const std::string eos_file = bconfig.template eos<std::string>(Kadath::FUKA_Config::EOSFILE);
-    const std::string eos_type = bconfig.template eos<std::string>(Kadath::FUKA_Config::EOSTYPE);
-    if(eos_type == "Cold_Table") {
-      using namespace Kadath::Margherita;
-      using eos_t = Kadath::Margherita::Cold_Table;
-
-      const int interp_pts = (bconfig.template eos<int>(Kadath::FUKA_Config::INTERP_PTS) == 0) ? \
-                              2000 : bconfig.template eos<int>(Kadath::FUKA_Config::INTERP_PTS);
-
-      EOS<eos_t,PRESSURE>::init(eos_file, h_cut, interp_pts);
-      reader_t<eos_t> input_reader(ifilename);
-      ns_interpolator_interface(input_reader, CCTK_PASS_CTOC);
+    reader_t input_reader(ifilename);
+    #pragma omp parallel for firstprivate(input_reader)
+    for(auto i = 0; i < npoints; ++i) {
+      auto data = std::move(input_reader.export_pointwise(x[i], y[i], z[i]));
+      load_spacetime_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
+      load_NS_fluid_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
     }
-
-    if(eos_type == "Cold_PWPoly") {
-      using namespace Kadath::Margherita;
-      using eos_t = Kadath::Margherita::Cold_PWPoly;
-
-      EOS<eos_t,PRESSURE>::init(eos_file, h_cut);
-      reader_t<eos_t> input_reader(ifilename);
-      ns_interpolator_interface(input_reader, CCTK_PASS_CTOC);
-    } // end adding EOS OPEs
   }
   #endif
 
