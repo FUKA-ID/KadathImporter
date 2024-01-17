@@ -1,5 +1,6 @@
 #include "bbh_reader.h"
 #include "bh_reader.h"
 #include "ns_reader.h"
+#include "ns_isotropic_reader.h"
 #include "bns_reader.h"
 #include "bhns_reader.h"

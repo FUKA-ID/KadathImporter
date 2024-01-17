@@ -1,7 +1,7 @@
 # Main make.code.defn file for thorn KadathImporter
 
 # Source files in this directory
-SRCS = importer.cc check_parameters.cc bh_reader.cc ns_reader.cc bns_reader.cc bhns_reader.cc bbh_reader.cc
+SRCS = importer.cc check_parameters.cc bh_reader.cc ns_reader.cc bns_reader.cc bhns_reader.cc bbh_reader.cc ns_isotropic_reader.cc
 
 # Subdirectories containing source files
 SUBDIRS =

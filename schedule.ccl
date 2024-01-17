@@ -37,7 +37,7 @@ if (CCTK_EQUALS (initial_data,    "Kadath") ||
 	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
 	  {
 	    LANG: C
-	  } "Set up conformally flat neutron star initial data"
+	  } "Set up conformally flat neutron star initial data from XCTS solution"
 	}
 	if (CCTK_EQUALS (type, "BHNS")  || CCTK_EQUALS (type, "BHNSDEP"))
 	{
@@ -45,5 +45,12 @@ if (CCTK_EQUALS (initial_data,    "Kadath") ||
 	  {
 	    LANG: C
 	  } "Set up conformally flat black hole neutron star initial data"
+	}
+	if (CCTK_EQUALS (type, "ISO_NS"))
+	{
+	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
+	  {
+	    LANG: C
+	  } "Set up conformally flat neutron star initial data from quasi-isotropic solution"
 	}
 }
