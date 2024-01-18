@@ -35,19 +35,19 @@ void load_spacetime_data_pointwise(T& exported_vals, const size_t i, CCTK_ARGUME
   betay[i] = 0;
   betaz[i] = 0;
 
-  gxx[i] = exported_vals[reader_t::OUTPUT_VARS::GXX];
-  gxy[i] = exported_vals[reader_t::OUTPUT_VARS::GXY];
-  gxz[i] = exported_vals[reader_t::OUTPUT_VARS::GXZ];
-  gyy[i] = exported_vals[reader_t::OUTPUT_VARS::GYY];
-  gyz[i] = exported_vals[reader_t::OUTPUT_VARS::GYZ];
-  gzz[i] = exported_vals[reader_t::OUTPUT_VARS::GZZ];
+  gxx[i] = exported_vals[reader_t::OUTPUT_VARS::G11];
+  gxy[i] = exported_vals[reader_t::OUTPUT_VARS::G12];
+  gxz[i] = exported_vals[reader_t::OUTPUT_VARS::G13];
+  gyy[i] = exported_vals[reader_t::OUTPUT_VARS::G22];
+  gyz[i] = exported_vals[reader_t::OUTPUT_VARS::G23];
+  gzz[i] = exported_vals[reader_t::OUTPUT_VARS::G33];
 
-  kxx[i] = exported_vals[reader_t::OUTPUT_VARS::KXX];
-  kxy[i] = exported_vals[reader_t::OUTPUT_VARS::KXY];
-  kxz[i] = exported_vals[reader_t::OUTPUT_VARS::KXZ];
-  kyy[i] = exported_vals[reader_t::OUTPUT_VARS::KYY];
-  kyz[i] = exported_vals[reader_t::OUTPUT_VARS::KYZ];
-  kzz[i] = exported_vals[reader_t::OUTPUT_VARS::KZZ];
+  kxx[i] = exported_vals[reader_t::OUTPUT_VARS::K11];
+  kxy[i] = exported_vals[reader_t::OUTPUT_VARS::K12];
+  kxz[i] = exported_vals[reader_t::OUTPUT_VARS::K13];
+  kyy[i] = exported_vals[reader_t::OUTPUT_VARS::K22];
+  kyz[i] = exported_vals[reader_t::OUTPUT_VARS::K23];
+  kzz[i] = exported_vals[reader_t::OUTPUT_VARS::K33];
 }
 
 template<typename reader_t, typename T>
@@ -60,9 +60,9 @@ void load_NS_fluid_data_pointwise(T& exported_vals, const size_t i, CCTK_ARGUMEN
   eps[i] = exported_vals[reader_t::OUTPUT_VARS::EPS];
   press[i] = exported_vals[reader_t::OUTPUT_VARS::PRESS];
 
-  vel[i] = exported_vals[reader_t::OUTPUT_VARS::VELX];
-  vel[i + npoints] = exported_vals[reader_t::OUTPUT_VARS::VELY];
-  vel[i + 2 * npoints] = exported_vals[reader_t::OUTPUT_VARS::VELZ];
+  vel[i] = exported_vals[reader_t::OUTPUT_VARS::VEL1];
+  vel[i + npoints] = exported_vals[reader_t::OUTPUT_VARS::VEL2];
+  vel[i + 2 * npoints] = exported_vals[reader_t::OUTPUT_VARS::VEL3];
 }
 #endif
 // end V2 definitions
