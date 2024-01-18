@@ -28,7 +28,7 @@ void load_spacetime_data_pointwise(T& exported_vals, const size_t i, CCTK_ARGUME
   DECLARE_CCTK_PARAMETERS;
   
   // FIXME this expects GXX to be conformally flat
-  alp[i] = (puncture_lapse) ? 1. / std::sqrt(exported_vals[reader_t::OUTPUT_VARS::GXX]) : exported_vals[reader_t::OUTPUT_VARS::ALPHA];
+  alp[i] = (puncture_lapse) ? 1. / std::sqrt(exported_vals[reader_t::OUTPUT_VARS::G11]) : exported_vals[reader_t::OUTPUT_VARS::ALPHA];
 
   // we don't set beta
   betax[i] = 0;
