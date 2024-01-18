@@ -48,6 +48,7 @@ STRING type "ID type"
   "BNSDEP" :: "Binary neutron star ID"
   "NSDEP"  :: "Neutron star ID computed in XCTS gauge"
   "BHNSDEP" :: "Black Hole neutron star ID"
+  "" :: "Not defined"
 } ""
 
 PRIVATE:
