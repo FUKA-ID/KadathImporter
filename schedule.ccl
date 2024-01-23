@@ -46,7 +46,7 @@ if (CCTK_EQUALS (initial_data,    "Kadath") ||
 	    LANG: C
 	  } "Set up conformally flat black hole neutron star initial data"
 	}
-	if (CCTK_EQUALS (type, "ISO_NS"))
+	if (CCTK_EQUALS (type, "ISO_NS") || CCTK_EQUALS (type, "ISO_NS_SPHERICAL"))
 	{
 	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
 	  {

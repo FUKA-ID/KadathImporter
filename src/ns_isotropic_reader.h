@@ -25,6 +25,7 @@ namespace NS_ISO_READER {
     
 #else
   void ns_isotropic_reader_interface(CCTK_ARGUMENTS);
+  void ns_isotropic_reader__spherical_interface(CCTK_ARGUMENTS);
 #endif
 }
 #endif

@@ -138,6 +138,8 @@ extern "C" void KadathImporter(CCTK_ARGUMENTS) {
     BHNS_READER::bhns_reader_interface(CCTK_PASS_CTOC);
   } else if(id_type == "ISO_NS") {
     NS_ISO_READER::ns_isotropic_reader_interface(CCTK_PASS_CTOC);
+  } else if(id_type == "ISO_NS_SPHERICAL") {
+    NS_ISO_READER::ns_isotropic_reader__spherical_interface(CCTK_PASS_CTOC);
   // Deprecated Exporters - MPI parallelized ONLY
   } else if(id_type == "BHDEP") {
     auto exported_vals = std::move(KadathExportBH(npoints, xx.data(), 
