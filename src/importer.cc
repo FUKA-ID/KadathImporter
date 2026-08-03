@@ -5,13 +5,13 @@
 #include <vector>
 #include <array>
 #include <type_traits>
-#include "id_readers.h"
+#include "readers/id_readers.h"
 
 #ifdef _STANDALONE_
-#include "importer.h"
+#include "importer_dep.h"
 #include <iostream>
 #else
-#include <importer.h>
+#include <importer_dep.h>
 #include <cctk.h>
 #include <cctk_Arguments.h>
 #include <cctk_Parameters.h>
@@ -81,7 +81,7 @@ void import_data_wmatter(T& exported_vals, CCTK_ARGUMENTS) {
     kyy[i] = exported_vals[KYY][i];
     kyz[i] = exported_vals[KYZ][i];
     kzz[i] = exported_vals[KZZ][i];
-    
+
     rho[i] = exported_vals[RHO][i];
     eps[i] = exported_vals[EPS][i];
     press[i] = exported_vals[PRESS][i];
@@ -101,7 +101,7 @@ void print_var(T ary, const size_t var) {
     std::cout << e << std::endl;
 }
 
-extern "C" void KadathImporter(const int npoints, std::string id_type, std::vector<double> xx, 
+extern "C" void KadathImporter(const int npoints, std::string id_type, std::vector<double> xx,
   std::vector<double> yy, std::vector<double> zz, const int interp_order, const double interpolation_offset, const double delta_r_rel) {
     const char* filename{"id.info"};
 #else
@@ -142,46 +142,46 @@ extern "C" void KadathImporter(CCTK_ARGUMENTS) {
     NS_ISO_READER::ns_isotropic_reader__spherical_interface(CCTK_PASS_CTOC);
   // Deprecated Exporters - MPI parallelized ONLY
   } else if(id_type == "BHDEP") {
-    auto exported_vals = std::move(KadathExportBH(npoints, xx.data(), 
+    auto exported_vals = std::move(KadathExportBH(npoints, xx.data(),
         yy.data(), zz.data(), filename, interpolation_offset, interp_order, delta_r_rel));
-    
+
     #ifndef _STANDALONE_
     import_data(exported_vals, CCTK_PASS_CTOC);
     #endif
   } else if(id_type == "BBHDEP") {
-    auto exported_vals = std::move(KadathExportBBH(npoints, xx.data(), 
+    auto exported_vals = std::move(KadathExportBBH(npoints, xx.data(),
         yy.data(), zz.data(), filename, interpolation_offset, interp_order, delta_r_rel));
-    
+
     #ifndef _STANDALONE_
     import_data(exported_vals, CCTK_PASS_CTOC);
     #endif
   } else if(id_type == "NSDEP") {
-    auto exported_vals = std::move(KadathExportNS(npoints, xx.data(), 
+    auto exported_vals = std::move(KadathExportNS(npoints, xx.data(),
         yy.data(), zz.data(), filename));
-    
+
     #ifndef _STANDALONE_
     import_data(exported_vals, CCTK_PASS_CTOC);
     #endif
   } else if(id_type == "BNSDEP") {
     auto exported_vals = std::move(KadathExportBNS(npoints, xx.data(), yy.data(), zz.data(), filename));
-    
+
     #ifndef _STANDALONE_
     import_data_wmatter(exported_vals, CCTK_PASS_CTOC);
     #else
     print_var(exported_vals, RHO);
     #endif
   } else if(id_type == "BHNSDEP") {
-    auto exported_vals = std::move(KadathExportBHNS(npoints, xx.data(), yy.data(), zz.data(), filename, 
+    auto exported_vals = std::move(KadathExportBHNS(npoints, xx.data(), yy.data(), zz.data(), filename,
           interpolation_offset, interp_order, delta_r_rel));
-    
+
     #ifndef _STANDALONE_
     import_data_wmatter(exported_vals, CCTK_PASS_CTOC);
     #endif
   }
-  
+
   auto end = std::chrono::system_clock::now();
   std::chrono::duration<double> elapsed_seconds = end - start;
-  
+
   #ifndef _STANDALONE_
   CCTK_VInfo(CCTK_THORNSTRING, "Filling took %g sec", elapsed_seconds.count());
   #else
