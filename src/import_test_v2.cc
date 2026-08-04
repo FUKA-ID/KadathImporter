@@ -8,6 +8,12 @@
 int main(int argc, char **argv) {
   // initialize MPI
   int rc = MPI_Init(&argc, &argv);
+  if (argc < 3) {
+    std::cerr << "Usage: " << argv[0] << " <filename> <id_type>" << std::endl;
+    MPI_Abort(MPI_COMM_WORLD, 1);
+  }
+  char const * filename = argv[1];
+  char const * id_type = argv[2];
 
   if (rc != MPI_SUCCESS) {
     std::cerr << "Error starting MPI" << std::endl;
@@ -30,7 +36,7 @@ int main(int argc, char **argv) {
     zz[i] = mlim + i*dz;
     //std::cout << xx[i] << std::endl;
   }
-  KadathImporter(npoints, "BNS", xx, yy, zz);
+  KadathImporter(npoints, id_type, xx, yy, zz, filename);
   MPI_Finalize();
   return 0;
 }
