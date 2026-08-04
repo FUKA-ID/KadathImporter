@@ -20,7 +20,7 @@ namespace BH_READER {
   using reader_t = Kadath::FUKA_Solvers::CFMS_BH_Exporter;
 
 #ifdef _STANDALONE_
-  std::vector<reader_t::pointwise_ary_t> bh_reader_interface(int const npoints,
+  std::vector<reader_t::output_ary_t> bh_reader_interface(int const npoints,
     double const * xx, double const * yy, double const * zz, char const * fn,
       double const interpolation_offset, int const interp_order, double const delta_r_rel);
 #else

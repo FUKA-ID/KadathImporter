@@ -3,7 +3,7 @@
  * This file is part of the KADATH library and published under
  * https://arxiv.org/abs/2103.09911
  *
- * Author: 
+ * Author:
  * Samuel D. Tootle <tootle@itp.uni-frankfurt.de>
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,13 +26,13 @@
 
 namespace BBH_READER {
 #ifdef _STANDALONE_
-  std::vector<reader_t::pointwise_ary_t> bbh_reader_interface(int const npoints,
+  std::vector<reader_t::output_ary_t> bbh_reader_interface(int const npoints,
     double const * xx, double const * yy, double const * zz, char const * fn,
       double const interpolation_offset, int const interp_order, double const delta_r_rel) {
 
     std::string ifilename{fn};
-    reader_t input_reader(ifilename);    
-    std::vector<reader_t::pointwise_ary_t> all_data(npoints);
+    reader_t input_reader(ifilename);
+    std::vector<reader_t::output_ary_t> all_data(npoints);
 
     #pragma omp parallel for firstprivate(input_reader)
     for(auto i = 0; i < npoints; ++i) {
@@ -44,7 +44,7 @@ namespace BBH_READER {
   void bbh_reader_interface(CCTK_ARGUMENTS) {
     DECLARE_CCTK_ARGUMENTS;
     DECLARE_CCTK_PARAMETERS;
-    
+
     std::string ifilename{filename};
     int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
 

@@ -3,7 +3,7 @@
  * This file is part of the KADATH library and published under
  * https://arxiv.org/abs/2103.09911
  *
- * Author: 
+ * Author:
  * Samuel D. Tootle <tootle@itp.uni-frankfurt.de>
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,13 +26,13 @@
 
 namespace NS_ISO_READER {
 #ifdef _STANDALONE_
-  std::vector<reader_t::pointwise_ary_t> ns_isotropic_reader_interface(int const npoints, char const * filename, 
-      double const * x, double const * y, double const * z) {
-    
+  std::vector<reader_t::output_ary_t> ns_isotropic_reader_interface(int const npoints, char const * filename,
+      double const * xx, double const * yy, double const * zz) {
+
 
     std::string ifilename{filename};
     reader_t input_reader(ifilename);
-    std::vector<reader_t::pointwise_ary_t> all_data(npoints);
+    std::vector<reader_t::output_ary_t> all_data(npoints);
 
     #pragma omp parallel for firstprivate(input_reader)
     for(auto i = 0; i < npoints; ++i) {
@@ -44,7 +44,7 @@ namespace NS_ISO_READER {
   void ns_isotropic_reader_interface(CCTK_ARGUMENTS) {
     DECLARE_CCTK_ARGUMENTS;
     DECLARE_CCTK_PARAMETERS;
-    
+
     std::string ifilename{filename};
     int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
 
@@ -60,7 +60,7 @@ namespace NS_ISO_READER {
   void ns_isotropic_reader__spherical_interface(CCTK_ARGUMENTS) {
     DECLARE_CCTK_ARGUMENTS;
     DECLARE_CCTK_PARAMETERS;
-    
+
     std::string ifilename{filename};
     int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
 

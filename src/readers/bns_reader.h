@@ -20,8 +20,8 @@ namespace BNS_READER {
   using reader_t = Kadath::FUKA_Solvers::CFMS_BNS_Exporter;
 
 #ifdef _STANDALONE_
-  std::vector<reader_t::pointwise_ary_t> bns_reader_interface(int const npoints, char const * filename,
-    double const * x, double const * y, double const * z);
+  std::vector<reader_t::output_ary_t> bns_reader_interface(int const npoints, char const * filename,
+    double const * xx, double const * yy, double const * zz);
 
 #else
   void bns_reader_interface(CCTK_ARGUMENTS);
