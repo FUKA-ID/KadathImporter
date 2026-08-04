@@ -21,8 +21,8 @@ namespace BBH_READER {
 
 #ifdef _STANDALONE_
   std::vector<reader_t::output_ary_t> bbh_reader_interface(int const npoints,
-    double const * xx, double const * yy, double const * zz, char const * fn,
-      double const interpolation_offset, int const interp_order, double const delta_r_rel);
+      double const * xx, double const * yy, double const * zz,
+      char const * filename, double const interpolation_offset, int const interp_order, double const delta_r_rel);
 #else
   void bbh_reader_interface(CCTK_ARGUMENTS);
 #endif

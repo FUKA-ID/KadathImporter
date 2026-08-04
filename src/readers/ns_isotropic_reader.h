@@ -20,8 +20,8 @@ namespace NS_ISO_READER {
   using reader_t = Kadath::FUKA_Solvers::CFMS_NS_ISO_Exporter;
 
 #ifdef _STANDALONE_
-  std::vector<reader_t::output_ary_t> ns_isotropic_reader_interface(int const npoints, char const * filename,
-    double const * xx, double const * yy, double const * zz);
+  std::vector<reader_t::output_ary_t> ns_isotropic_reader_interface(int const npoints,
+    double const * xx, double const * yy, double const * zz, char const * filename);
 
 #else
   void ns_isotropic_reader_interface(CCTK_ARGUMENTS);

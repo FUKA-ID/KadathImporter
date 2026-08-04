@@ -26,8 +26,8 @@
 
 namespace NS_READER {
 #ifdef _STANDALONE_
-  std::vector<reader_t::output_ary_t> ns_reader_interface(int const npoints, char const * filename,
-      double const * xx, double const * yy, double const * zz) {
+  std::vector<reader_t::output_ary_t> ns_reader_interface(int const npoints,
+      double const * xx, double const * yy, double const * zz, char const * filename) {
 
 
     std::string ifilename{filename};
