@@ -18,31 +18,34 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-*/
+ */
 #include "bns_reader.h"
 #ifdef _OPENMP
-  #include <omp.h>
+#include <omp.h>
 #endif
 
 namespace BNS_READER {
 #ifdef _STANDALONE_
-  std::vector<reader_t::output_ary_t> bns_reader_interface(int const npoints,
-      double const * xx, double const * yy, double const * zz, char const * filename) {
-
+std::vector<reader_t::output_ary_t> bns_reader_interface(int const npoints,
+                                                         double const* xx,
+                                                         double const* yy,
+                                                         double const* zz,
+                                                         char const* filename) {
 
     std::string ifilename{filename};
     reader_t input_reader(ifilename);
     std::vector<reader_t::output_ary_t> all_data(npoints);
 
-    #pragma omp parallel for firstprivate(input_reader)
-    for(auto i = 0; i < npoints; ++i) {
-      all_data[i] = std::move(input_reader.export_pointwise(xx[i], yy[i], zz[i]));
+#pragma omp parallel for firstprivate(input_reader)
+    for (auto i = 0; i < npoints; ++i) {
+        all_data[i] =
+            std::move(input_reader.export_pointwise(xx[i], yy[i], zz[i]));
     }
     return all_data;
-  }
+}
 
 #else
-  void bns_reader_interface(CCTK_ARGUMENTS) {
+void bns_reader_interface(CCTK_ARGUMENTS) {
     DECLARE_CCTK_ARGUMENTS;
     DECLARE_CCTK_PARAMETERS;
 
@@ -50,13 +53,13 @@ namespace BNS_READER {
     int const npoints = cctk_lsh[0] * cctk_lsh[1] * cctk_lsh[2];
 
     reader_t input_reader(ifilename);
-    #pragma omp parallel for firstprivate(input_reader)
-    for(auto i = 0; i < npoints; ++i) {
-      auto data = std::move(input_reader.export_pointwise(x[i], y[i], z[i]));
-      load_spacetime_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
-      load_NS_fluid_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
+#pragma omp parallel for firstprivate(input_reader)
+    for (auto i = 0; i < npoints; ++i) {
+        auto data = std::move(input_reader.export_pointwise(x[i], y[i], z[i]));
+        load_spacetime_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
+        load_NS_fluid_data_pointwise<reader_t>(data, i, CCTK_PASS_CTOC);
     }
-  }
+}
 #endif
 
-}
+}  // namespace BNS_READER

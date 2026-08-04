@@ -6,25 +6,32 @@
 #include "kadath_adapted_bh.hpp"
 
 #ifdef _STANDALONE_
-#include "readers/load_data_utilities.h"
 #include <iostream>
+#include "readers/load_data_utilities.h"
 #else
-#include <readers/load_data_utilities.h>
 #include <cctk.h>
 #include <cctk_Arguments.h>
 #include <cctk_Parameters.h>
+#include <readers/load_data_utilities.h>
 #endif
 
 namespace BH_READER {
-  using config_t = Kadath::FUKA_Config::kadath_config_boost<Kadath::FUKA_Config::BCO_BH_INFO>;
-  using reader_t = Kadath::FUKA_Solvers::CFMS_BH_Exporter;
+using config_t =
+    Kadath::FUKA_Config::kadath_config_boost<Kadath::FUKA_Config::BCO_BH_INFO>;
+using reader_t = Kadath::FUKA_Solvers::CFMS_BH_Exporter;
 
 #ifdef _STANDALONE_
-  std::vector<reader_t::output_ary_t> bh_reader_interface(int const npoints,
-    double const * xx, double const * yy, double const * zz, char const * fn,
-      double const interpolation_offset, int const interp_order, double const delta_r_rel);
+std::vector<reader_t::output_ary_t> bh_reader_interface(
+    int const npoints,
+    double const* xx,
+    double const* yy,
+    double const* zz,
+    char const* fn,
+    double const interpolation_offset,
+    int const interp_order,
+    double const delta_r_rel);
 #else
-  void bh_reader_interface(CCTK_ARGUMENTS);
+void bh_reader_interface(CCTK_ARGUMENTS);
 #endif
-}
+}  // namespace BH_READER
 #endif
