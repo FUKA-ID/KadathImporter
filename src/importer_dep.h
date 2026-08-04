@@ -83,6 +83,6 @@ std::array<std::vector<double>,NUM_OUT> KadathExportBHNS(int const npoints,
 
 #ifdef _STANDALONE_
 extern "C" void KadathImporter(const int npoints, std::string id_type, std::vector<double> xx,
-  std::vector<double> yy, std::vector<double> zz, const int interp_order = 8, const double interpolation_offset=0., const double delta_r_rel = 0.3);
+  std::vector<double> yy, std::vector<double> zz, char const * filename, const int interp_order = 8, const double interpolation_offset=0., const double delta_r_rel = 0.3);
 #endif
 // End deprecated definitions
