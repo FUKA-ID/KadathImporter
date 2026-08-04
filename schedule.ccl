@@ -6,44 +6,51 @@ if (CCTK_EQUALS (initial_data,    "Kadath") ||
     CCTK_EQUALS (initial_dtlapse, "Kadath") ||
     CCTK_EQUALS (initial_dtshift, "Kadath"))
 {
-  SCHEDULE KadathImporter_check_parameters AT paramcheck
-  {
-    LANG: C
-  } "Check parameters"
+	SCHEDULE KadathImporter_check_parameters AT paramcheck
+	{
+		LANG: C
+	} "Check parameters"
 
-	if (CCTK_EQUALS (type, "BBH"))
+	if (CCTK_EQUALS (type, "BBH") || CCTK_EQUALS (type, "BBHDEP"))
 	{
 	  SCHEDULE KadathImporter IN ADMBase_InitialData
 	  {
 	    LANG: C
-	  } "Set up binary black hole initial data"
-  }
-	if (CCTK_EQUALS (type, "BH"))
+	  } "Set up conformally flat binary black hole initial data"
+	}
+	if (CCTK_EQUALS (type, "BH")  || CCTK_EQUALS (type, "BHDEP"))
 	{
 	  SCHEDULE KadathImporter IN ADMBase_InitialData
 	  {
 	    LANG: C
-	  } "Set up black hole initial data"
-  }
-	if (CCTK_EQUALS (type, "BNS"))
+	  } "Set up conformally flat black hole initial data"
+	}
+	if (CCTK_EQUALS (type, "BNS")  || CCTK_EQUALS (type, "BNSDEP"))
 	{
 	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
 	  {
 	    LANG: C
-	  } "Set up binary neutron star initial data"
-  }
-	if (CCTK_EQUALS (type, "NS"))
+	  } "Set up conformally flat binary neutron star initial data"
+	}
+	if (CCTK_EQUALS (type, "NS")  || CCTK_EQUALS (type, "NSDEP"))
 	{
 	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
 	  {
 	    LANG: C
-	  } "Set up neutron star initial data"
-  }
-	if (CCTK_EQUALS (type, "BHNS"))
+	  } "Set up conformally flat neutron star initial data from XCTS solution"
+	}
+	if (CCTK_EQUALS (type, "BHNS")  || CCTK_EQUALS (type, "BHNSDEP"))
 	{
 	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
 	  {
 	    LANG: C
-	  } "Set up black hole neutron star initial data"
-  }
+	  } "Set up conformally flat black hole neutron star initial data"
+	}
+	if (CCTK_EQUALS (type, "ISO_NS") || CCTK_EQUALS (type, "ISO_NS_SPHERICAL"))
+	{
+	  SCHEDULE KadathImporter IN HydroBase_Initial BEFORE ADMBase_PostInitial
+	  {
+	    LANG: C
+	  } "Set up conformally flat neutron star initial data from quasi-isotropic solution"
+	}
 }

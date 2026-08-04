@@ -4,4 +4,4 @@
 SRCS = importer.cc check_parameters.cc
 
 # Subdirectories containing source files
-SUBDIRS =
+SUBDIRS = readers
