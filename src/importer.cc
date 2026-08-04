@@ -154,11 +154,11 @@ extern "C" void KadathImporter(CCTK_ARGUMENTS) {
 
 template<typename T>
 void print_to_file(T ary, std::string id_type) {
-    std::ofstream out(id_type + "_data.txt");
+    std::ofstream out(id_type + "_data.tsv");
     for(const auto& row :  ary) {
         for (size_t i = 0; i < row.size(); ++i) {
             out << row[i];
-            if (i + 1 < row.size()) out << ' ';
+            if (i + 1 < row.size()) out << '\t';
         }
         out << '\n';
     }
