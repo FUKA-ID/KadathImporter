@@ -1,6 +1,2 @@
-test/validation/BBH
-test/validation/BH
-test/validation/BHNS
-test/validation/BNS
-test/validation/NS
+test/validation/comparisons
 **/build
