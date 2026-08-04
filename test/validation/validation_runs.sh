@@ -17,6 +17,7 @@ END {
     }
 }
 ' $1> transposed_$1
+rm $1
 }
 
 
