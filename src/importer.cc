@@ -114,6 +114,8 @@ extern "C" void KadathImporter(CCTK_ARGUMENTS) {
     auto start = std::chrono::system_clock::now();
     if (id_type == "BH") {
         BH_READER::bh_reader_interface(CCTK_PASS_CTOC);
+    } else if (id_type == "CKSBH") {
+        CKS_BH_READER::cks_bh_reader_interface(CCTK_PASS_CTOC);
     } else if (id_type == "BBH") {
         BBH_READER::bbh_reader_interface(CCTK_PASS_CTOC);
     } else if (id_type == "NS") {
@@ -212,6 +214,17 @@ extern "C" void KadathImporter(const int npoints,
                                            interpolation_offset,
                                            interp_order,
                                            delta_r_rel);
+        print_to_file(exported_vals, id_type);
+    } else if (id_type == "CKSBH") {
+        auto exported_vals =
+            CKS_BH_READER::cks_bh_reader_interface(npoints,
+                                                   xx.data(),
+                                                   yy.data(),
+                                                   zz.data(),
+                                             filename,
+                                             interpolation_offset,
+                                             interp_order,
+                                             delta_r_rel);
         print_to_file(exported_vals, id_type);
     } else if (id_type == "BBH") {
         auto exported_vals =
