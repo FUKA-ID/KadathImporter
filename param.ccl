@@ -38,7 +38,8 @@ restricted:
 STRING type "ID type"
 {
   "BBH" :: "Black hole ID"
-  "BH"  :: "Binary black hole ID"
+  "BH"  :: "Conformally flat black hole ID"
+  "CKSBH"  :: "Conformally Curved KerrSchild isolated Black Hole ID"
   "BNS" :: "Binary neutron star ID"
   "NS"  :: "Neutron star ID computed in XCTS gauge"
   "BHNS" :: "Black Hole neutron star ID"

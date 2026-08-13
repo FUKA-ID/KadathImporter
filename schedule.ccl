@@ -53,4 +53,11 @@ if (CCTK_EQUALS (initial_data,    "Kadath") ||
 	    LANG: C
 	  } "Set up conformally flat neutron star initial data from quasi-isotropic solution"
 	}
+	if (CCTK_EQUALS (type, "CKSBH"))
+	{
+	  SCHEDULE KadathImporter IN ADMBase_InitialData
+	  {
+	    LANG: C
+	  } "Set up conformally curved KerrSchild black hole initial data"
+	}
 }
