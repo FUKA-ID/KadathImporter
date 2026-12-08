@@ -1,7 +1,12 @@
 #ifndef _NS_ISO_READER_H
 #define _NS_ISO_READER_H
 #include "Configurator/config_bco.hpp"
+#include "fuka_release.h"
+#if FUKA_EXPORTERS_V3
+#include "FUKA_Solvers/NS_isotropic/ns_isotropic_exporter.hpp"
+#else
 #include "Solvers/ns_isotropic/ns_isotropic_exporter.hpp"
+#endif
 #include "kadath_adapted_polar.hpp"
 
 #ifdef _STANDALONE_

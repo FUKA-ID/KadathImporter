@@ -1,7 +1,12 @@
 #ifndef _BHNS_READER_H
 #define _BHNS_READER_H
 #include "Configurator/config_binary.hpp"
+#include "fuka_release.h"
+#if FUKA_EXPORTERS_V3
+#include "FUKA_Solvers/BHNS_XCTS/utilities/BHNS_XCTS_exporter.hpp"
+#else
 #include "Solvers/bhns_xcts/bhns_exporter.hpp"
+#endif
 #include "kadath_adapted.hpp"
 #include "kadath_bhns.hpp"
 

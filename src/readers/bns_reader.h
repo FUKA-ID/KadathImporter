@@ -1,7 +1,12 @@
 #ifndef _BNS_READER_H
 #define _BNS_READER_H
 #include "Configurator/config_binary.hpp"
+#include "fuka_release.h"
+#if FUKA_EXPORTERS_V3
+#include "FUKA_Solvers/BNS_XCTS/utilities/BNS_XCTS_exporter.hpp"
+#else
 #include "Solvers/bns_xcts/bns_exporter.hpp"
+#endif
 #include "kadath_adapted.hpp"
 #include "kadath_bin_ns.hpp"
 
