@@ -1,7 +1,12 @@
 #ifndef _BH_READER_H
 #define _BH_READER_H
 #include "Configurator/config_bco.hpp"
+#include "fuka_release.h"
+#if FUKA_EXPORTERS_V3
+#include "FUKA_Solvers/BH_XCTS/utilities/BH_XCTS_exporter.hpp"
+#else
 #include "Solvers/bh_3d_xcts/bh_exporter.hpp"
+#endif
 #include "kadath_adapted.hpp"
 #include "kadath_adapted_bh.hpp"
 

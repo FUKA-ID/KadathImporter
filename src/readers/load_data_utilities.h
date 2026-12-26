@@ -18,6 +18,16 @@
 #include <array>
 #include <vector>
 
+// Every reader interpolates on several OpenMP threads, each with its own copy of the exporter (firstprivate). The
+// copies need DEFAULT_KAD_MEM (FUKA include/memory.hpp: plain new/delete instead of Kadath's memory pools, which are
+// not thread safe), with the same value in the library and in these translation units. KadathThorn defines it for
+// every thorn that requires Kadath when the library has it (FUKA built with cmake -DKADATH_EXPORTER_ONLY=ON, see
+// KadathThorn/src/detect.sh). The readers include this file after the Kadath headers, so a FUKA whose memory.hpp
+// defines it itself passes as well.
+#ifndef DEFAULT_KAD_MEM
+#error "DEFAULT_KAD_MEM is not defined: use KadathThorn with a FUKA library built with -DKADATH_EXPORTER_ONLY=ON"
+#endif
+
 #ifndef _STANDALONE_
 #include <cctk.h>
 #include <cctk_Arguments.h>

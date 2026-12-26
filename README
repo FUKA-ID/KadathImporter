@@ -10,6 +10,10 @@ Import Frankfurt/University Kadath initial data; see <https://bitbucket.org/fuka
 
 2. Multi-threading Support
 
-The new importers are written to support multi-threading, however, ETK must be linked against a version of libkadath that has
-been compiled using `cmake` with `-DCMAKE_CXX_FLAGS="-DDEFAULT_KAD_MEM"` definition.  Also The FUKA library must be version 2.3
-or later.  See repo tags
+The readers interpolate on several OpenMP threads, each with its own copy of the exporter. This needs a FUKA library
+built with plain new/delete instead of Kadath's memory pools (DEFAULT_KAD_MEM), and the same definition in this thorn.
+With FUKA 3.0 or later, build the library with `cmake -DKADATH_EXPORTER_ONLY=ON` (KadathThorn does so when it builds
+FUKA itself): such a library has no Newton solver and needs no MPI, ScaLAPACK or MUMPS. KadathThorn checks the library
+and passes DEFAULT_KAD_MEM to this thorn; the readers do not compile without it. Do not define it by hand.
+With FUKA 2.x (2.3 or later): build the library yourself with
+`cmake -DCMAKE_CXX_FLAGS="-DDEFAULT_KAD_MEM"` and set KADATH_DIR to it; KadathThorn detects the definition.

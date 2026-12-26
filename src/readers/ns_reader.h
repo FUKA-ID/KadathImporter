@@ -1,7 +1,12 @@
 #ifndef _NS_READER_H
 #define _NS_READER_H
 #include "Configurator/config_bco.hpp"
+#include "fuka_release.h"
+#if FUKA_EXPORTERS_V3
+#include "FUKA_Solvers/NS_XCTS/utilities/NS_XCTS_exporter.hpp"
+#else
 #include "Solvers/ns_3d_xcts/ns_exporter.hpp"
+#endif
 #include "kadath_adapted.hpp"
 
 #ifdef _STANDALONE_
